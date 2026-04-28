@@ -1,0 +1,49 @@
+.mq {
+  background: var(--gold);
+  padding: 0.82rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.mq::before,
+.mq::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px;
+  z-index: 2;
+}
+
+.mq::before {
+  left: 0;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+.mq::after {
+  right: 0;
+  background: linear-gradient(to left, var(--gold), transparent);
+}
+
+.mq-t {
+  display: inline-flex;
+  animation: marqRun 26s linear infinite;
+}
+
+.mq-i {
+  font-size: 0.82rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+  padding: 0 2.5rem;
+}
+
+.mq-i::before {
+  content: '◆';
+  margin-right: 2.5rem;
+  font-size: 0.38rem;
+  opacity: 0.48;
+  vertical-align: middle;
+}

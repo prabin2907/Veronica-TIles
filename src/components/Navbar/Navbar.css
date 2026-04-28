@@ -1,0 +1,130 @@
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 4rem;
+  background: rgba(8, 5, 3, 0.95);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.14);
+  box-shadow: 0 1px 28px rgba(0, 0, 0, 0.55);
+  transition: padding 0.3s;
+}
+
+nav.slim {
+  padding: 0.75rem 4rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 238, 0.55);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 100%;
+  height: 1px;
+  background: var(--gold);
+  transition: right 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.al {
+  color: var(--gold);
+}
+
+.nav-links a:hover::after,
+.nav-links a.al::after {
+  right: 0;
+}
+
+.nav-cta {
+  padding: 0.55rem 1.5rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.nav-cta:hover {
+  background: var(--gold-light);
+}
+
+.ham {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.ham span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+}
+
+@media (max-width: 900px) {
+  nav {
+    padding: 1rem 1.5rem;
+  }
+  nav.slim {
+    padding: 0.75rem 1.5rem;
+  }
+  .ham {
+    display: flex;
+  }
+  .nav-cta {
+    display: none;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(8, 5, 3, 0.98);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.14);
+    gap: 1.4rem;
+  }
+}

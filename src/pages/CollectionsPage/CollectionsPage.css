@@ -1,0 +1,136 @@
+.pg-hero {
+  padding: 11rem 4rem 5.5rem;
+  background: linear-gradient(160deg, #0A0705 0%, #181410 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.pg-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 60L60 0' stroke='rgba(201,169,110,.02)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+.pg-hi {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.pg-hi p.sub {
+  font-size: 1.05rem;
+  color: var(--stone-muted);
+  line-height: 1.88;
+  max-width: 560px;
+  font-weight: 300;
+  margin-top: 1.1rem;
+}
+
+.stones-pg {
+  background: var(--ink);
+  padding: 5rem 4rem 9rem;
+}
+
+.sg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+
+.sc-big {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.sc-big .ci-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.sc-big:hover .ci-bg {
+  transform: scale(1.07);
+}
+
+.sc-big::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.48s;
+}
+
+.sc-big:hover::after {
+  transform: scaleX(1);
+}
+
+.sc-big .ci-lb {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(4, 2, 1, 0.93) 0%, rgba(4, 2, 1, 0.42) 55%, transparent 100%);
+}
+
+.sc-big .ci-nm {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.sc-big .ci-tp {
+  font-size: 0.74rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sc-big .ci-ht {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(201, 169, 110, 0.45);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.sc-big:hover .ci-ht {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 900px) {
+  .pg-hero {
+    padding: 8rem 1.5rem 4rem;
+  }
+  .stones-pg {
+    padding: 3rem 1.5rem 6rem;
+  }
+  .sg {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sc-big {
+    height: 260px;
+  }
+}

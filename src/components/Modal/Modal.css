@@ -1,0 +1,117 @@
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 2, 1, 0.94);
+  backdrop-filter: blur(14px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.modal-bg.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mbox {
+  width: min(520px, 90vw);
+  background: #1A1612;
+  border: 1px solid rgba(201, 169, 110, 0.18);
+  overflow: hidden;
+  transform: translateY(28px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.modal-bg.open .mbox {
+  transform: none;
+}
+
+.mswatch {
+  height: 195px;
+  position: relative;
+}
+
+.mswatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, rgba(4, 2, 1, 0.5) 100%);
+}
+
+.mclose {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 32px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--gold-light);
+  font-size: 0.8rem;
+  z-index: 600;
+  transition: background 0.2s;
+}
+
+.mclose:hover {
+  background: rgba(201, 169, 110, 0.18);
+}
+
+.mbody {
+  padding: 1.6rem 2rem 2rem;
+}
+
+.mtype {
+  font-size: 0.76rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.mname {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 1.1rem;
+}
+
+.mdesc {
+  font-size: 0.96rem;
+  line-height: 1.88;
+  color: var(--stone-muted);
+  font-weight: 300;
+  border-top: 1px solid rgba(201, 169, 110, 0.09);
+  padding-top: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.menq {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.menq:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
