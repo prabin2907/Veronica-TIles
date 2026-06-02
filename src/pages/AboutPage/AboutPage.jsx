@@ -28,7 +28,7 @@ export default function AboutPage() {
           </div>
 
           <div className="ab-vis rvr" style={{ height: '500px' }}>
-            <div className="acard ac1" />
+            <div className="acard ac1" /> 
             <div className="acard ac2" />
             <div className="acard ac3" />
           </div>
